@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESCHATERRA — Cosmic Horror Metal</title>
+<meta name="claude:search" content="Band website for the cosmic horror metal band Eschaterra. Dark starfield page with the band logo over an animated sigil, live photos, set list, shows, merch and booking contact. A one-page musician site in the style of a metal band homepage.">
+<meta name="description" content="Eschaterra — death metal steeped in Lovecraftian cosmic horror. Shows, music, merch and booking.">
+<meta property="og:title" content="ESCHATERRA">
+<meta property="og:description" content="Death metal steeped in Lovecraftian cosmic horror.">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:image" content="assets/photos/band-truck.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000; --panel:#0d0f16; --line:#1d2130;
+    --text:#d8dbe4; --dim:#8a90a3; --accent:#4affe3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  /* Fill the screen's height; sides get cut off on narrow screens, black fills them on wide ones */
+  /* Sigil fills the screen's height below the nav; the sides get cut off */
+  #bg{position:fixed;top:56px;left:50%;height:calc(100vh - 56px);width:auto;aspect-ratio:720/440;max-width:none;transform:translateX(-50%);
+      object-fit:cover;z-index:-2;background:#000;pointer-events:none;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  #bg::-webkit-media-controls,#bg::-webkit-media-controls-start-playback-button,#bg::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+  #shade{position:fixed;inset:0;z-index:-1;background:#06070b;opacity:.1;pointer-events:none}
+
+  nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:clamp(12px,4vw,36px);
+      padding:14px;background:rgba(6,7,11,.85);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+      font-family:Cinzel,serif;letter-spacing:.15em;font-size:.8rem;text-transform:uppercase;flex-wrap:wrap;min-height:56px;align-items:center}
+  @media (max-width:480px){nav{font-size:.66rem;letter-spacing:.06em;gap:10px}}
+  nav a{color:var(--dim)} nav a:hover{color:var(--text);text-decoration:none}
+
+  header{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:9px;text-align:center;padding:24px 20px 8px}
+  h1 img{width:min(520px,84vw,42vh);height:auto;display:block;filter:drop-shadow(0 0 24px rgba(0,0,0,.9)) drop-shadow(0 0 28px rgba(92,242,195,.2))}
+  .tag{text-shadow:0 0 12px #000}
+  .tag{margin-top:14px;color:var(--dim);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem}
+  .cta{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{background:#000;border:1px solid var(--accent);color:var(--accent);padding:12px 26px;font-family:Cinzel,serif;letter-spacing:.15em;
+       text-transform:uppercase;font-size:.8rem;transition:.2s}
+  .btn:hover{background:var(--accent);color:var(--bg);text-decoration:none}
+  .btn.alt{border-color:#4a5066;color:var(--text)}
+  .btn.alt:hover{background:var(--text)}
+
+  section{max-width:960px;margin:0 auto;padding:80px 22px}
+  #about{padding-top:36px}
+  h2{text-align:center;padding-left:.2em;font-family:Cinzel,serif;font-size:clamp(1.5rem,5vw,2.2rem);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+  .rule{width:200px;height:12px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%2012%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2300b498%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%234affe3%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300b498%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20fill%3D%22url%28%23g%29%22%20d%3D%22M0%206Q100%203.4%20200%206Q100%208.6%200%206Z%20M91%206L100%200L109%206L100%2012Z%22/%3E%3C/svg%3E") no-repeat center/100% 100%;margin:6px auto 30px;filter:drop-shadow(0 0 6px rgba(74,255,227,.35))}
+  p.lead{font-size:1.08rem;max-width:680px}
+  p.lead + p.lead{margin-top:16px}
+
+  .tracks{list-style:none;counter-reset:t;border-top:1px solid var(--line)}
+  .tracks li{counter-increment:t;display:flex;align-items:baseline;gap:18px;padding:16px 4px;border-bottom:1px solid var(--line)}
+  .tracks li::before{content:counter(t,upper-roman);font-family:Cinzel,serif;color:var(--accent);min-width:34px}
+  .tracks .name{font-family:Cinzel,serif;letter-spacing:.06em;font-size:1.1rem}
+  .tracks .note{margin-left:auto;color:var(--dim);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
+  .embed{margin-top:28px;padding:22px;border:1px dashed var(--line);color:var(--dim);font-size:.9rem;text-align:center}
+
+  .show{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:center;padding:18px;background:var(--panel);
+        border:1px solid var(--line);margin-bottom:12px}
+  .date{font-family:Cinzel,serif;text-align:center;line-height:1.1}
+  .date b{display:block;font-size:1.8rem;color:var(--accent)}
+  .date span{font-size:.7rem;letter-spacing:.12em;color:var(--dim)}
+  .venue b{display:block} .venue span{color:var(--dim);font-size:.9rem}
+  .empty{color:var(--dim);font-style:italic}
+
+  .merch{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+  .item{background:var(--panel);border:1px solid var(--line);padding:22px 16px;text-align:center}
+  .item .ico{font-size:1.8rem;margin-bottom:10px;filter:grayscale(1) brightness(1.4)}
+  .item b{font-family:Cinzel,serif;letter-spacing:.08em;display:block}
+  .item span{color:var(--dim);font-size:.85rem}
+
+  .banner{width:100%;display:block;margin-bottom:34px;border:1px solid var(--line)}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .gallery img{width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:zoom-in;filter:saturate(.9);transition:.25s}
+  .gallery img:hover{filter:saturate(1.15) brightness(1.08)}
+  @media (max-width:560px){.gallery{gap:5px}}
+  #lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+  #lb.on{display:flex} #lb img{max-width:100%;max-height:100%}
+  footer img{width:56px;display:block;margin:0 auto 14px;opacity:.8}
+  .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);padding:24px}
+  .card h3{font-family:Cinzel,serif;letter-spacing:.15em;text-transform:uppercase;font-size:.9rem;color:var(--dim);margin-bottom:10px}
+
+  footer{text-align:center;padding:50px 20px;color:var(--dim);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;border-top:1px solid var(--line)}
+  @media (max-width:560px){.show{grid-template-columns:70px 1fr}.show .btn{grid-column:1/-1;text-align:center}}
+  
+</style>
+</head>
+<body>
+<video id="bg" autoplay muted loop playsinline preload="auto" poster="assets/sigil-poster.jpg" src="assets/sigil.mp4"></video>
+<div id="shade"></div>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#music">Music</a>
+  <a href="#photos">Photos</a>
+  <a href="#shows">Shows</a>
+  <a href="#merch">Merch</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header>
+  <h1><img src="assets/logo.png" alt="ESCHATERRA" width="1000" height="618"></h1>
+  <div>
+  <div class="cta">
+    <a class="btn" href="#shows">Upcoming Shows</a>
+    <a class="btn alt" href="#contact">Booking</a>
+  </div>
+  </div>
+</header>
+
+<section id="about">
+  <h2>The Void Speaks</h2>
+  <div class="rule"></div>
+  <img class="banner" src="assets/photos/band-truck.jpg" alt="The six members of Eschaterra" loading="lazy">
+  <p class="lead">Eschaterra is a metal band out of Denver, Colorado, forging crushing, Gojira-sized grooves and Black Dahlia Murder–style ferocity into hymns of Lovecraftian cosmic horror.</p>
+  <p class="lead">Tales of nameless gods, dimensions that should not touch, and minds unraveling at the edge of the abyss, delivered at full volume.</p>
+</section>
+
+<section id="music">
+  <h2>Music</h2>
+  <div class="rule"></div>
+  <ol class="tracks">
+    <li><span class="name">Disintegrator</span></li>
+    <li><span class="name">ABYSSAL//ANGUISH.EXE</span></li>
+    <li><span class="name">Tethergeist</span><span class="note">Interlude</span></li>
+    <li><span class="name">Betwixt the Planes</span></li>
+    <li><span class="name">The Nameless One</span></li>
+  </ol>
+  <!-- When you have recordings, replace this box with a Bandcamp / Spotify / YouTube embed -->
+  <div class="embed">Recordings coming soon. Catch these live.</div>
+</section>
+
+<section id="photos">
+  <h2>Photos</h2>
+  <div class="rule"></div>
+  <div class="gallery">
+    <img src="assets/photos/live-banner.jpg" alt="Eschaterra live in front of their banner" loading="lazy">
+    <img src="assets/photos/vocals.jpg" alt="Vocalist live" loading="lazy">
+    <img src="assets/photos/drums-banner.jpg" alt="Drummer in front of the Eschaterra banner" loading="lazy">
+    <img src="assets/photos/band-stairs.jpg" alt="The band on a graffiti stairway" loading="lazy">
+    <img src="assets/photos/guitar-1.jpg" alt="Guitarist live" loading="lazy">
+    <img src="assets/photos/vocals-bw.jpg" alt="Vocalist live, black and white" loading="lazy">
+    <img src="assets/photos/stage-full.jpg" alt="The full band on stage" loading="lazy">
+    <img src="assets/photos/bass.jpg" alt="Bassist live" loading="lazy">
+    <img src="assets/photos/guitars.jpg" alt="Vocalist and guitarists live" loading="lazy">
+    <img src="assets/photos/band-alley.jpg" alt="The band in a graffiti alley" loading="lazy">
+    <img src="assets/photos/guitar-2.jpg" alt="Guitarist live" loading="lazy">
+    <img src="assets/photos/live-wide.jpg" alt="Eschaterra live under the banner" loading="lazy">
+    <img src="assets/photos/drums.jpg" alt="Drummer live" loading="lazy">
+    <img src="assets/photos/vocals-studio.jpg" alt="Vocalist in the studio" loading="lazy">
+    <img src="assets/photos/guitar-3.jpg" alt="Guitarist live" loading="lazy">
+  </div>
+</section>
+
+<section id="shows">
+  <h2>Shows</h2>
+  <div class="rule"></div>
+  <!-- One .show block per gig. data-date (YYYY-MM-DD) hides it automatically the day after the show. -->
+  <div class="show" data-date="2027-01-09">
+    <div class="date"><b>09</b><span>JAN 2027</span></div>
+    <div class="venue"><b>The Black Sheep</b><span>Colorado Springs, CO</span></div>
+  </div>
+  <div class="show" data-date="2027-02-20">
+    <div class="date"><b>20</b><span>FEB 2027</span></div>
+    <div class="venue"><b>Moe's BBQ</b><span>Denver, CO</span></div>
+  </div>
+  <p class="empty" hidden>No dates announced. Follow us on Instagram for the next summoning.</p>
+</section>
+
+<section id="merch">
+  <h2>Merch</h2>
+  <div class="rule"></div>
+  <div class="merch">
+    <div class="item"><div class="ico">👕</div><b>Shirts</b><span>S – XXL</span></div>
+    <div class="item"><div class="ico">🏷️</div><b>Stickers</b><span>Multiple sizes</span></div>
+    <div class="item"><div class="ico">🔥</div><b>Lighters</b><span>&nbsp;</span></div>
+    <div class="item"><div class="ico">🎸</div><b>Picks</b><span>&nbsp;</span></div>
+    <div class="item"><div class="ico">🍺</div><b>Koozies</b><span>&nbsp;</span></div>
+  </div>
+  <p class="lead" style="margin-top:24px;color:var(--dim)">Available at the merch table every show. Cash or Venmo.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="rule"></div>
+  <div class="contact">
+    <div class="card">
+      <h3>Booking</h3>
+      <!-- Put your real booking email here -->
+      <a href="mailto:eschaterramusic@gmail.com">eschaterramusic@gmail.com</a>
+    </div>
+    <div class="card">
+      <h3>Instagram</h3>
+      <!-- Put your real Instagram handle here -->
+      <a href="https://instagram.com/eschaterra" target="_blank" rel="noopener">@eschaterra</a>
+    </div>
+    <div class="card">
+      <h3>Press Kit</h3>
+      <!-- Drop your EPK PDF in the repo as epk.pdf and this link works -->
+      <a href="epk.pdf">Download EPK</a>
+    </div>
+  </div>
+</section>
+
+<div id="lb"><img alt=""></div>
+
+<footer><img src="assets/sigil.gif" alt="">© <span id="yr"></span> Eschaterra<br>All hail the void</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  // Hide shows that have already happened
+  { const t = new Date(); const today = t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+    const shows = [...document.querySelectorAll('.show[data-date]')];
+    shows.forEach(el => { if (el.dataset.date < today) el.remove(); });
+    if (!document.querySelector('.show')) document.querySelector('#shows .empty').hidden = false; }
+  // Photo lightbox
+  const lb = document.getElementById('lb'), lbi = lb.querySelector('img');
+  document.querySelectorAll('.gallery img').forEach(i => i.onclick = () => { lbi.src = i.src; lb.classList.add('on'); });
+  lb.onclick = () => lb.classList.remove('on');
+  // Background video: silent, autoplays and loops.
+  // iPhones in Low Power Mode refuse to autoplay any <video>, so if play() is refused
+  // we swap in an <img> that points at the same MP4: Safari animates those like a GIF.
+  const shade = document.getElementById('shade');
+  let v = document.getElementById('bg'), swapped = false;
+  function toImg(){
+    if (swapped || v.tagName !== 'VIDEO') return; swapped = true;
+    const img = new Image();
+    img.onload = () => { img.id = 'bg'; img.alt = ''; v.replaceWith(img); v = img; };
+    img.src = 'assets/sigil.mp4';
+  }
+  function go(){
+    if (v.tagName !== 'VIDEO' || !v.paused) return;
+    v.muted = true;
+    const p = v.play();
+    if (p) p.catch(toImg);
+  }
+  go();
+  setTimeout(() => { if (v.tagName === 'VIDEO' && v.paused) toImg(); }, 2500);
+  v.addEventListener('error', toImg);
+  // Backup: any tap or key also starts it
+  ['touchend','click','keydown'].forEach(e => addEventListener(e, go, {passive:true}));
+  // Dim the video a little more as you scroll into the content
+  function dim(){ shade.style.opacity = (0.1 + Math.min(scrollY / innerHeight, 1) * 0.45).toFixed(3); }
+  addEventListener('scroll', dim, {passive:true}); dim();
+</script>
+</body>
+</html>
