@@ -60,7 +60,14 @@
   .tracks li::before{content:counter(t,upper-roman);font-family:Cinzel,serif;color:var(--accent);min-width:34px}
   .tracks .name{font-family:Cinzel,serif;letter-spacing:.06em;font-size:1.1rem}
   .tracks .note{margin-left:auto;color:var(--dim);font-size:.8rem;text-transform:uppercase;letter-spacing:.1em}
-  .embed{margin-top:28px;padding:22px;border:1px dashed var(--line);color:var(--dim);font-size:.9rem;text-align:center}
+  .single{display:flex;gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:24px;margin-bottom:34px}
+  .single .cover{flex:none;width:220px;line-height:0}
+  .single .cover img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+  .single small{display:block;color:var(--accent);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+  .single h3{font-family:Cinzel,serif;font-size:clamp(1.4rem,5vw,2rem);line-height:1.2;letter-spacing:.04em;margin:6px 0 8px}
+  .single p{color:var(--dim);margin-bottom:20px}
+  .single .btn{display:inline-block}
+  @media (max-width:560px){.single{flex-direction:column;text-align:center}.single .cover{width:min(260px,100%)}}
 
   .show{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:center;padding:18px;background:var(--panel);
         border:1px solid var(--line);margin-bottom:12px}
@@ -110,7 +117,8 @@
   <h1><img src="assets/logo.png" alt="ESCHATERRA" width="1000" height="618"></h1>
   <div>
   <div class="cta">
-    <a class="btn" href="#shows">Upcoming Shows</a>
+    <a class="btn" data-single href="https://distrokid.com/hyperfollow/eschaterra/betwixt-the-planes" target="_blank" rel="noopener">Pre-save the Single</a>
+    <a class="btn alt" href="#shows">Upcoming Shows</a>
     <a class="btn alt" href="#contact">Booking</a>
   </div>
   </div>
@@ -127,6 +135,16 @@
 <section id="music">
   <h2>Music</h2>
   <div class="rule"></div>
+  <!-- New single. On release day (data-release) the text switches from pre-save to listen on its own. -->
+  <div class="single" data-release="2027-01-07">
+    <a class="cover" href="https://distrokid.com/hyperfollow/eschaterra/betwixt-the-planes" target="_blank" rel="noopener"><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-14408426--412B7F95-847A-4E35-B1654B8B9B7563BA--0--5905243--BetwixtthePlanesArt.jpg?fm=jpg&amp;q=75&amp;w=800&amp;s=a222dcf3b6bd32c11086dfaea5aa90f8" alt="Betwixt the Planes cover art" onerror="this.parentNode.remove()"></a>
+    <div>
+      <small id="s-tag">First single</small>
+      <h3>Betwixt the Planes</h3>
+      <p id="s-txt">Out January 7, 2027. Pre-save it and it lands in your Spotify library on release day.</p>
+      <a class="btn" id="s-btn" href="https://distrokid.com/hyperfollow/eschaterra/betwixt-the-planes" target="_blank" rel="noopener">Pre-save on Spotify</a>
+    </div>
+  </div>
   <ol class="tracks">
     <li><span class="name">Disintegrator</span></li>
     <li><span class="name">ABYSSAL//ANGUISH.EXE</span></li>
@@ -134,8 +152,6 @@
     <li><span class="name">Betwixt the Planes</span></li>
     <li><span class="name">The Nameless One</span></li>
   </ol>
-  <!-- When you have recordings, replace this box with a Bandcamp / Spotify / YouTube embed -->
-  <div class="embed">Recordings coming soon. Catch these live.</div>
 </section>
 
 <section id="photos">
@@ -220,7 +236,13 @@
   { const t = new Date(); const today = t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
     const shows = [...document.querySelectorAll('.show[data-date]')];
     shows.forEach(el => { if (el.dataset.date < today) el.remove(); });
-    if (!document.querySelector('.show')) document.querySelector('#shows .empty').hidden = false; }
+    if (!document.querySelector('.show')) document.querySelector('#shows .empty').hidden = false;
+    // Single: pre-save until release day, then listen
+    if (today >= document.querySelector('.single').dataset.release) {
+      document.querySelector('[data-single]').textContent = 'Hear the Single';
+      document.getElementById('s-txt').textContent = 'Out now. Stream it and turn it up.';
+      document.getElementById('s-btn').textContent = 'Listen now';
+    } }
   // Photo lightbox
   const lb = document.getElementById('lb'), lbi = lb.querySelector('img');
   document.querySelectorAll('.gallery img').forEach(i => i.onclick = () => { lbi.src = i.src; lb.classList.add('on'); });
