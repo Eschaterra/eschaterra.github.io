@@ -5,11 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESCHATERRA — Cosmic Horror Metal</title>
 <meta name="claude:search" content="Band website for the cosmic horror metal band Eschaterra. Dark starfield page with the band logo over an animated sigil, live photos, set list, shows, merch and booking contact. A one-page musician site in the style of a metal band homepage.">
-<meta name="description" content="Eschaterra — death metal steeped in Lovecraftian cosmic horror. Shows, music, merch and booking.">
+<meta name="description" content="Eschaterra — death metal steeped in Lovecraftian cosmic horror from Denver. New single Betwixt the Planes, shows, merch and booking.">
 <meta property="og:title" content="ESCHATERRA">
 <meta property="og:description" content="Death metal steeped in Lovecraftian cosmic horror.">
 <link rel="icon" type="image/png" href="favicon.png">
-<meta property="og:image" content="assets/photos/band-truck.jpg">
+<meta property="og:image" content="https://eschaterra.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -67,6 +70,13 @@
   .single h3{font-family:Cinzel,serif;font-size:clamp(1.4rem,5vw,2rem);line-height:1.2;letter-spacing:.04em;margin:6px 0 8px}
   .single p{color:var(--dim);margin-bottom:20px}
   .single .btn{display:inline-block}
+  .lyricvid{margin-bottom:34px}
+  .lyricvid .frame{position:relative;aspect-ratio:16/9;background:#000 url("assets/sigil-poster.jpg") center/cover;border:1px solid var(--line)}
+  .lyricvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .lyricvid .soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:rgba(0,0,0,.68);padding:20px}
+  .lyricvid .soon b{font-family:Cinzel,serif;font-size:clamp(1.1rem,4vw,1.6rem);letter-spacing:.08em}
+  .lyricvid .soon span{color:var(--accent);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+  .lyricvid .cap{margin-top:10px;color:var(--dim);font-size:.85rem;text-align:center}
   @media (max-width:560px){.single{flex-direction:column;text-align:center}.single .cover{width:min(260px,100%)}}
 
   .show{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:center;padding:18px;background:var(--panel);
@@ -128,7 +138,7 @@
   <h2>The Void Speaks</h2>
   <div class="rule"></div>
   <img class="banner" src="assets/photos/band-truck.jpg" alt="The six members of Eschaterra" loading="lazy">
-  <p class="lead">Eschaterra is a metal band out of Denver, Colorado, forging crushing, Gojira-sized grooves and Black Dahlia Murder–style ferocity into hymns of Lovecraftian cosmic horror.</p>
+  <p class="lead">Eschaterra is a metal band out of Denver, Colorado, forging crushing grooves and relentless speed into hymns of Lovecraftian cosmic horror.</p>
   <p class="lead">Tales of nameless gods, dimensions that should not touch, and minds unraveling at the edge of the abyss, delivered at full volume.</p>
 </section>
 
@@ -137,12 +147,19 @@
   <div class="rule"></div>
   <!-- New single. On release day (data-release) the text switches from pre-save to listen on its own. -->
   <div class="single" data-release="2027-01-07">
-    <a class="cover" href="https://distrokid.com/hyperfollow/eschaterra/betwixt-the-planes" target="_blank" rel="noopener"><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-14408426--412B7F95-847A-4E35-B1654B8B9B7563BA--0--5905243--BetwixtthePlanesArt.jpg?fm=jpg&amp;q=75&amp;w=800&amp;s=a222dcf3b6bd32c11086dfaea5aa90f8" alt="Betwixt the Planes cover art" onerror="this.parentNode.remove()"></a>
+    <a class="cover" href="https://distrokid.com/hyperfollow/eschaterra/betwixt-the-planes" target="_blank" rel="noopener"><img src="assets/cover.jpg" alt="Betwixt the Planes cover art" onerror="this.parentNode.remove()"></a>
     <div>
       <small id="s-tag">First single</small>
       <h3>Betwixt the Planes</h3>
       <p id="s-txt">Out January 7, 2027. Pre-save it and it lands in your Spotify library on release day.</p>
       <a class="btn" id="s-btn" href="https://distrokid.com/hyperfollow/eschaterra/betwixt-the-planes" target="_blank" rel="noopener">Pre-save on Spotify</a>
+    </div>
+  </div>
+  <!-- Lyric video. Paste the YouTube video ID into data-id (the part after watch?v= ).
+       Before data-live it shows a "premieres" card; from that date on it plays the video. -->
+  <div class="lyricvid" data-id="TP86ocJrYs0" data-live="2026-12-21">
+    <div class="frame">
+      <div class="soon"><span>Lyric video</span><b>Betwixt the Planes</b><span>Premieres December 21</span></div>
     </div>
   </div>
   <ol class="tracks">
@@ -158,18 +175,18 @@
   <h2>Photos</h2>
   <div class="rule"></div>
   <div class="gallery">
-    <img src="assets/photos/live-banner.jpg" alt="Eschaterra live in front of their banner" loading="lazy">
     <img src="assets/photos/vocals.jpg" alt="Vocalist live" loading="lazy">
+    <img src="assets/photos/live-banner.jpg" alt="Eschaterra live in front of their banner" loading="lazy">
     <img src="assets/photos/drums-banner.jpg" alt="Drummer in front of the Eschaterra banner" loading="lazy">
     <img src="assets/photos/band-stairs.jpg" alt="The band on a graffiti stairway" loading="lazy">
     <img src="assets/photos/guitar-1.jpg" alt="Guitarist live" loading="lazy">
     <img src="assets/photos/vocals-bw.jpg" alt="Vocalist live, black and white" loading="lazy">
-    <img src="assets/photos/stage-full.jpg" alt="The full band on stage" loading="lazy">
     <img src="assets/photos/bass.jpg" alt="Bassist live" loading="lazy">
-    <img src="assets/photos/guitars.jpg" alt="Vocalist and guitarists live" loading="lazy">
-    <img src="assets/photos/band-alley.jpg" alt="The band in a graffiti alley" loading="lazy">
+    <img src="assets/photos/stage-full.jpg" alt="The full band on stage" loading="lazy">
     <img src="assets/photos/guitar-2.jpg" alt="Guitarist live" loading="lazy">
+    <img src="assets/photos/guitars.jpg" alt="Vocalist and guitarists live" loading="lazy">
     <img src="assets/photos/live-wide.jpg" alt="Eschaterra live under the banner" loading="lazy">
+    <img src="assets/photos/band-alley.jpg" alt="The band in a graffiti alley" loading="lazy">
     <img src="assets/photos/drums.jpg" alt="Drummer live" loading="lazy">
     <img src="assets/photos/vocals-studio.jpg" alt="Vocalist in the studio" loading="lazy">
     <img src="assets/photos/guitar-3.jpg" alt="Guitarist live" loading="lazy">
@@ -182,7 +199,8 @@
   <!-- One .show block per gig. data-date (YYYY-MM-DD) hides it automatically the day after the show. -->
   <div class="show" data-date="2027-01-09">
     <div class="date"><b>09</b><span>JAN 2027</span></div>
-    <div class="venue"><b>The Black Sheep</b><span>Colorado Springs, CO</span></div>
+    <div class="venue"><b>The Black Sheep</b><span>Colorado Springs, CO · w/ Usurpation, Human Paint, Liars Handshake · Doors 7 PM</span></div>
+    <a class="btn" href="https://www.blacksheeprocks.com/tm-event/usurpation-human-paint-escheterra-liars-handshake/" target="_blank" rel="noopener">Tickets</a>
   </div>
   <div class="show" data-date="2027-02-20">
     <div class="date"><b>20</b><span>FEB 2027</span></div>
@@ -219,9 +237,12 @@
       <a href="https://instagram.com/eschaterra" target="_blank" rel="noopener">@eschaterra</a>
     </div>
     <div class="card">
+      <h3>Facebook</h3>
+      <a href="https://facebook.com/eschaterra" target="_blank" rel="noopener">facebook.com/eschaterra</a>
+    </div>
+    <div class="card">
       <h3>Press Kit</h3>
-      <!-- Drop your EPK PDF in the repo as epk.pdf and this link works -->
-      <a href="epk.pdf">Download EPK</a>
+      <a href="https://canva.link/3ro39zewg7w5zcr" target="_blank" rel="noopener">View EPK</a>
     </div>
   </div>
 </section>
@@ -232,11 +253,27 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
+  // Visitor stats (Cloudflare Web Analytics). Paste your site token between the quotes.
+  { const CF_TOKEN = '4b86376f862e4e33ba4f1378fa764da4';
+    if (CF_TOKEN) { const b = document.createElement('script'); b.type = 'module';
+      b.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      b.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+      document.body.appendChild(b); } }
   // Hide shows that have already happened
   { const t = new Date(); const today = t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
     const shows = [...document.querySelectorAll('.show[data-date]')];
     shows.forEach(el => { if (el.dataset.date < today) el.remove(); });
     if (!document.querySelector('.show')) document.querySelector('#shows .empty').hidden = false;
+    // Lyric video: show the YouTube player once it's live and an ID is set
+    { const lv = document.querySelector('.lyricvid'), id = (lv.dataset.id || '').trim();
+      if (id && today >= lv.dataset.live) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?rel=0';
+        f.title = 'Eschaterra - Betwixt the Planes (Lyric Video)';
+        f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        f.allowFullscreen = true; f.loading = 'lazy';
+        lv.querySelector('.frame').replaceChildren(f);
+      } }
     // Single: pre-save until release day, then listen
     if (today >= document.querySelector('.single').dataset.release) {
       document.querySelector('[data-single]').textContent = 'Hear the Single';
